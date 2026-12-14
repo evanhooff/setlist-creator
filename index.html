@@ -131,7 +131,11 @@ Sound: electric
 <div class="overlay" id="print-modal-overlay">
   <div class="modal" style="max-width:420px;">
     <h2>Print / PDF</h2>
-    <div class="hint">Prints the setlist title and song names/keys on one portrait page. Chords are not included. Choose "Save as PDF" in your browser's print dialog to save a file.</div>
+    <div class="field" style="display:flex;align-items:center;gap:10px;">
+      <input type="checkbox" id="print-include-keys" style="width:auto;">
+      <label for="print-include-keys" style="margin:0;text-transform:none;font-weight:500;font-size:14px;color:var(--text);">Include song keys</label>
+    </div>
+    <div class="hint">Prints the setlist on one portrait page. Chords are not included. Choose "Save as PDF" in your browser's print dialog to save a file.</div>
     <div class="modal-actions">
       <button class="btn btn-ghost" id="print-modal-cancel">Cancel</button>
       <button class="btn btn-accent" id="print-modal-go">Print</button>

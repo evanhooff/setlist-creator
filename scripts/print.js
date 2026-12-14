@@ -11,19 +11,19 @@
     document.getElementById('print-modal-overlay').classList.remove('open');
   });
   document.getElementById('print-modal-go').addEventListener('click',()=>{
-    renderPrintArea();
+    renderPrintArea(document.getElementById('print-include-keys').checked);
     document.getElementById('print-modal-overlay').classList.remove('open');
     setTimeout(()=>window.print(),80);
   });
 
-  function renderPrintArea(){
+  function renderPrintArea(includeKeys){
     const songs=state.draft.entries
       .map(entry=>state.songs.find(song=>song.id===entry.songId))
       .filter(Boolean);
-    printArea.replaceChildren(createSetlistPage(songs));
+    printArea.replaceChildren(createSetlistPage(songs,includeKeys));
   }
 
-  function createSetlistPage(songs){
+  function createSetlistPage(songs,includeKeys){
     const page=document.createElement('section');
     page.className='print-page';
     const rowHeight=Math.min(14.4,216/Math.max(songs.length,1));
@@ -52,7 +52,9 @@
       key.textContent=song.key||'';
       const guitarNumber=document.createElement('div');
       guitarNumber.className='guitar-number';
-      item.append(title,key,guitarNumber);
+      item.appendChild(title);
+      if (includeKeys) item.appendChild(key);
+      item.appendChild(guitarNumber);
       list.appendChild(item);
     });
 
