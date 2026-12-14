@@ -11,79 +11,50 @@
     document.getElementById('print-modal-overlay').classList.remove('open');
   });
   document.getElementById('print-modal-go').addEventListener('click',()=>{
-    renderPrintArea(document.getElementById('print-include-chords').checked);
+    renderPrintArea();
     document.getElementById('print-modal-overlay').classList.remove('open');
     setTimeout(()=>window.print(),80);
   });
 
-  function renderPrintArea(includeChords){
+  function renderPrintArea(){
     const songs=state.draft.entries
       .map(entry=>state.songs.find(song=>song.id===entry.songId))
       .filter(Boolean);
-    const fragment=document.createDocumentFragment();
-    fragment.appendChild(createSetlistPage(songs));
-    if (includeChords) songs.forEach(song=>fragment.appendChild(createSongPage(song)));
-    printArea.replaceChildren(fragment);
+    printArea.replaceChildren(createSetlistPage(songs));
   }
 
   function createSetlistPage(songs){
     const page=document.createElement('section');
     page.className='print-page';
+    const rowHeight=Math.min(14.4,216/Math.max(songs.length,1));
+    page.style.setProperty('--song-row-height',rowHeight+'mm');
+    page.style.setProperty('--song-font-size',Math.min(18,rowHeight*1.25)+'pt');
 
-    const title=document.createElement('h1');
-    title.className='print-title';
-    title.textContent=state.draft.name||'Setlist';
+    const logo=document.createElement('img');
+    logo.className='print-logo';
+    logo.src='/icons/misses-monday-logo.jpg';
+    logo.alt='Misses Monday';
+    page.appendChild(logo);
 
     const subtitle=document.createElement('div');
     subtitle.className='print-sub';
-    const date=new Date().toLocaleDateString(undefined,{
-      weekday:'long',year:'numeric',month:'long',day:'numeric'
-    });
-    subtitle.textContent=date+' — '+songs.length+' songs';
+    subtitle.textContent=state.draft.name||'Setlist';
 
     const list=document.createElement('ol');
     list.className='print-list';
     songs.forEach(song=>{
       const item=document.createElement('li');
+      const key=document.createElement('span');
+      key.className='song-key';
+      key.textContent=song.key||'';
       const title=document.createElement('span');
+      title.className='song-title';
       title.textContent=song.title;
-      item.appendChild(title);
-      if (song.sound) {
-        const sound=document.createElement('span');
-        sound.className='sound';
-        sound.textContent=song.sound;
-        item.appendChild(sound);
-      }
+      item.append(key,title);
       list.appendChild(item);
     });
 
-    page.append(title,subtitle,list);
-    return page;
-  }
-
-  function createSongPage(song){
-    const page=document.createElement('section');
-    page.className='print-page';
-
-    const title=document.createElement('h2');
-    title.className='song-page-title';
-    title.textContent=song.title;
-    page.appendChild(title);
-
-    if (song.sound) {
-      const sound=document.createElement('div');
-      sound.className='song-page-sound';
-      sound.textContent=song.sound;
-      page.appendChild(sound);
-    }
-
-    const divider=document.createElement('hr');
-    divider.className='song-page-hr';
-
-    const content=document.createElement('div');
-    content.className='song-page-content';
-    content.textContent=song.content;
-    page.append(divider,content);
+    page.append(subtitle,list);
     return page;
   }
 })(window.SetlistCreator);

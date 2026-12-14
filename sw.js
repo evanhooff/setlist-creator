@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'setlist-creator-shell-';
-const CACHE_NAME = CACHE_PREFIX + 'v4';
+const CACHE_NAME = CACHE_PREFIX + 'v5';
 const SHELL_FILES = [
   '/index.html',
   '/play.html',
@@ -15,7 +15,8 @@ const SHELL_FILES = [
   '/scripts/play-window.js',
   '/scripts/pwa.js',
   '/icons/setlist.svg',
-  '/icons/setlist-maskable.svg'
+  '/icons/setlist-maskable.svg',
+  '/icons/misses-monday-logo.jpg'
 ];
 const SHELL_URLS = new Set(SHELL_FILES);
 
