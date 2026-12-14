@@ -1,14 +1,16 @@
 const CACHE_PREFIX = 'setlist-creator-shell-';
-const CACHE_NAME = CACHE_PREFIX + 'v3';
+const CACHE_NAME = CACHE_PREFIX + 'v4';
 const SHELL_FILES = [
   '/index.html',
   '/play.html',
   '/manifest.webmanifest',
   '/styles/style.css',
+  '/styles/print.css',
   '/scripts/script.js',
   '/scripts/auth.js',
   '/scripts/songs.js',
   '/scripts/setlists.js',
+  '/scripts/print.js',
   '/scripts/play.js',
   '/scripts/play-window.js',
   '/scripts/pwa.js',

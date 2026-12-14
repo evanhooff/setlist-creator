@@ -117,26 +117,4 @@
     }
     await app.saveSetlists(); app.renderSetlistSelect(); app.showToast('Setlist saved');
   });
-  document.getElementById('print-btn').addEventListener('click',()=>{
-    if (!state.draft||!state.draft.entries.length) { app.showToast('Build a setlist first'); return; }
-    document.getElementById('print-modal-overlay').classList.add('open');
-  });
-  document.getElementById('print-modal-cancel').addEventListener('click',()=>document.getElementById('print-modal-overlay').classList.remove('open'));
-  document.getElementById('print-modal-go').addEventListener('click',()=>{
-    buildPrintArea(document.getElementById('print-include-chords').checked);
-    document.getElementById('print-modal-overlay').classList.remove('open'); setTimeout(()=>window.print(),80);
-  });
-  function buildPrintArea(includeChords){
-    const name=state.draft.name||'Setlist';
-    const dateStr=new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-    const list=state.draft.entries.map(entry=>state.songs.find(song=>song.id===entry.songId)).filter(Boolean);
-    let html='<div class="print-page"><div class="print-title">'+app.escapeHtml(name)+'</div><div class="print-sub">'+dateStr+' — '+list.length+' songs</div><ol class="print-list">'
-      +list.map(song=>'<li><span>'+app.escapeHtml(song.title)+'</span>'+(song.sound?'<span class="sound">'+app.escapeHtml(song.sound)+'</span>':'')+'</li>').join('')+'</ol></div>';
-    if (includeChords) list.forEach(song=>{
-      html+='<div class="print-page"><div class="song-page-title">'+app.escapeHtml(song.title)+'</div>'
-        +(song.sound?'<div class="song-page-sound">'+app.escapeHtml(song.sound)+'</div>':'')
-        +'<hr class="song-page-hr"><div class="song-page-content">'+app.escapeHtml(song.content)+'</div></div>';
-    });
-    document.getElementById('print-area').innerHTML=html;
-  }
 })(window.SetlistCreator);

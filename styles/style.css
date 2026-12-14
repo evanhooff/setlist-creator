@@ -257,30 +257,6 @@
   .jump-row.current{background:var(--amber-soft);}
   .jump-row .n{font-family:var(--font-mono);color:var(--amber);font-size:12px;width:20px;}
 
-  /* ---------- Print ---------- */
-  #print-area{display:none;}
-  @media print{
-    @page{size:landscape;margin:12mm;}
-    body *{visibility:hidden;}
-    #print-area, #print-area *{visibility:visible;}
-    #print-area{display:block;position:absolute;top:0;left:0;width:100%;}
-    .print-page{page-break-after:always;padding:6mm;}
-    .print-page:last-child{page-break-after:auto;}
-    .print-title{font-family:var(--font-display);font-size:34px;letter-spacing:1px;margin:0 0 2mm;}
-    .print-sub{font-size:12px;color:#555;margin-bottom:8mm;font-family:var(--font-ui);}
-    .print-list{list-style:none;counter-reset:song;margin:0;padding:0;column-count:1;}
-    .print-list li{
-      counter-increment:song;font-family:var(--font-ui);font-weight:700;font-size:26px;
-      padding:6px 0;border-bottom:1px solid #ddd;display:flex;gap:14px;align-items:baseline;
-    }
-    .print-list li::before{content:counter(song);font-family:var(--font-display);color:#b9781f;font-size:22px;width:34px;text-align:right;}
-    .print-list li .sound{font-size:14px;color:#777;font-weight:500;}
-    .song-page-title{font-family:var(--font-display);font-size:32px;margin:0;}
-    .song-page-sound{font-size:13px;color:#666;margin-bottom:4mm;}
-    .song-page-hr{border:none;border-top:1px solid #ccc;margin:0 0 4mm;}
-    .song-page-content{font-family:var(--font-mono);white-space:pre-wrap;font-size:15px;line-height:1.45;}
-  }
-
   @media(prefers-reduced-motion: reduce){
     *{transition:none !important;animation:none !important;}
   }
