@@ -44,13 +44,15 @@
     list.className='print-list';
     songs.forEach(song=>{
       const item=document.createElement('li');
-      const key=document.createElement('span');
-      key.className='song-key';
-      key.textContent=song.key||'';
       const title=document.createElement('span');
       title.className='song-title';
       title.textContent=song.title;
-      item.append(key,title);
+      const key=document.createElement('span');
+      key.className='song-key';
+      key.textContent=song.key||'';
+      const guitarNumber=document.createElement('div');
+      guitarNumber.className='guitar-number';
+      item.append(title,key,guitarNumber);
       list.appendChild(item);
     });
 

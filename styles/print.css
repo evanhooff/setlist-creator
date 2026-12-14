@@ -80,12 +80,19 @@
 
   .song-key {
     flex: none;
-    width: 7mm;
     font: inherit;
-    text-align: right;
+  }
+
+  .guitar-number {
+    flex: none;
+    width: 12mm;
+    height: 1em;
+    margin-left: auto;
   }
 
   .song-title {
+    min-width: 0;
+    flex: 0 1 auto;
     overflow: hidden;
     text-overflow: clip;
   }
