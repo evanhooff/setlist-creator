@@ -68,7 +68,6 @@
   .print-list li {
     display: flex;
     align-items: center;
-    gap: 1mm;
     height: var(--song-row-height);
     overflow: hidden;
     color: #111;
@@ -79,21 +78,25 @@
   }
 
   .song-key {
+    order: 2;
     flex: none;
     font: inherit;
-  }
-
-  .guitar-number {
-    flex: none;
-    width: 12mm;
-    height: 1em;
-    margin-left: auto;
+    margin-left: 2mm;
   }
 
   .song-title {
+    order: 1;
     min-width: 0;
     flex: 0 1 auto;
     overflow: hidden;
     text-overflow: clip;
+  }
+
+  .guitar-number {
+    order: 3;
+    flex: none;
+    width: 12mm;
+    height: 1em;
+    margin-left: auto;
   }
 }

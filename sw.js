@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'setlist-creator-shell-';
-const CACHE_NAME = CACHE_PREFIX + 'v5';
+const CACHE_NAME = CACHE_PREFIX + 'v6';
 const SHELL_FILES = [
   '/index.html',
   '/play.html',
