@@ -13,6 +13,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/api/client"></script>
 <link rel="stylesheet" href="styles/style.css">
+<link rel="stylesheet" href="styles/print.css">
 </head>
 <body>
 
@@ -131,10 +132,10 @@ Sound: electric
   <div class="modal" style="max-width:420px;">
     <h2>Print / PDF</h2>
     <div class="field" style="display:flex;align-items:center;gap:10px;">
-      <input type="checkbox" id="print-include-chords" style="width:auto;">
-      <label for="print-include-chords" style="margin:0;text-transform:none;font-weight:500;font-size:14px;color:var(--text);">Include full chords for every song (extra pages)</label>
+      <input type="checkbox" id="print-include-keys" style="width:auto;">
+      <label for="print-include-keys" style="margin:0;text-transform:none;font-weight:500;font-size:14px;color:var(--text);">Include song keys</label>
     </div>
-    <div class="hint">Opens your browser's print dialog. Choose "Save as PDF" as the destination if you want a file. Layout is landscape.</div>
+    <div class="hint">Prints the setlist on one portrait page. Chords are not included. Choose "Save as PDF" in your browser's print dialog to save a file.</div>
     <div class="modal-actions">
       <button class="btn btn-ghost" id="print-modal-cancel">Cancel</button>
       <button class="btn btn-accent" id="print-modal-go">Print</button>
@@ -176,6 +177,7 @@ Sound: electric
 <script src="scripts/auth.js"></script>
 <script src="scripts/songs.js"></script>
 <script src="scripts/setlists.js"></script>
+<script src="scripts/print.js"></script>
 <script src="scripts/play.js"></script>
 <script src="scripts/pwa.js"></script>
 </body>

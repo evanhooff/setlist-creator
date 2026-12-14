@@ -1,0 +1,102 @@
+#print-area {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #print-area,
+  #print-area * {
+    visibility: visible;
+  }
+
+  #print-area {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 210mm;
+    height: 297mm;
+    overflow: hidden;
+  }
+
+  .print-page {
+    display: flex;
+    flex-direction: column;
+    width: 210mm;
+    height: 297mm;
+    overflow: hidden;
+    padding: 10mm 26mm 7mm;
+  }
+
+  .print-logo {
+    display: block;
+    width: 120mm;
+    height: auto;
+    max-height: 42mm;
+    object-fit: contain;
+    align-self: center;
+    margin: 0 0 9mm;
+  }
+
+  .print-sub {
+    flex: none;
+    overflow: hidden;
+    margin-bottom: 3mm;
+    color: #111;
+    font-family: var(--font-ui);
+    font-size: 11.5pt;
+    text-align: center;
+    text-overflow: clip;
+    white-space: nowrap;
+  }
+
+  .print-list {
+    list-style: none;
+    flex: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .print-list li {
+    display: flex;
+    align-items: center;
+    height: var(--song-row-height);
+    overflow: hidden;
+    color: #111;
+    font-family: var(--font-ui);
+    font-size: var(--song-font-size);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .song-key {
+    order: 2;
+    flex: none;
+    font: inherit;
+    margin-left: 2mm;
+  }
+
+  .song-title {
+    order: 1;
+    min-width: 0;
+    flex: 0 1 auto;
+    overflow: hidden;
+    text-overflow: clip;
+  }
+
+  .guitar-number {
+    order: 3;
+    flex: none;
+    width: 12mm;
+    height: 1em;
+    margin-left: auto;
+  }
+}
